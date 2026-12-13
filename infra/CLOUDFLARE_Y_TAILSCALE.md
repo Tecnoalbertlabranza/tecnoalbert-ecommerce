@@ -14,7 +14,7 @@ Copia esa IP `100.x.y.z` y colócala en tu `.env` (copiado desde `.env.example`)
 INTERNAL_API_KEY=<genera con: openssl rand -hex 32>
 REVALIDATE_SECRET=<genera con: openssl rand -hex 32>
 TAILSCALE_BIND_IP=100.x.y.z
-VERCEL_REVALIDATE_URL=https://tudominio.cl/api/revalidate
+VERCEL_REVALIDATE_URL=https://llaimacore.vercel.app/api/revalidate
 ```
 
 Levanta los contenedores Docker en el servidor:
@@ -31,10 +31,10 @@ docker compose up -d --build
    ```bash
    cloudflared tunnel login
    ```
-2. Crea el túnel y registra el DNS de tu subdominio API (por ejemplo `api.tudominio.cl`):
+2. Crea el túnel y registra el DNS de tu subdominio API (por ejemplo `api.tecnoalbertlabranza.com`):
    ```bash
    cloudflared tunnel create laptops-backend
-   cloudflared tunnel route dns laptops-backend api.tudominio.cl
+   cloudflared tunnel route dns laptops-backend api.tecnoalbertlabranza.com
    ```
 3. Copia `infra/cloudflared-config.example.yml` hacia `~/.cloudflared/config.yml`, completa el `<TUNNEL-UUID>` y tu hostname.
 4. Instala `cloudflared` como servicio del sistema para que inicie automáticamente 24/7:
@@ -49,12 +49,12 @@ docker compose up -d --build
 En el panel de Cloudflare para tu dominio, configura:
 
 1. **Regla WAF Custom (Bloquear todo lo que no venga con tu llave ni método GET):**
-   - **If:** `(http.host eq "api.tudominio.cl" and not http.request.method in {"GET" "HEAD"})` → **Block**
-   - **If:** `(http.host eq "api.tudominio.cl" and http.request.uri.path ne "/health" and http.request.headers["x-internal-key"][0] ne "<TU_INTERNAL_API_KEY>")` → **Block**
-   *(Nota: todas las rutas de datos `/api/laptops*` y de medios `/media/*` exigen `x-internal-key` también en el backend Python, y el frontend en Vercel hace proxy de las imágenes vía `/api/media/...`, por lo que ningún visitante ni bot llama directamente a `api.tudominio.cl`).*
+   - **If:** `(http.host eq "api.tecnoalbertlabranza.com" and not http.request.method in {"GET" "HEAD"})` → **Block**
+   - **If:** `(http.host eq "api.tecnoalbertlabranza.com" and http.request.uri.path ne "/health" and http.request.headers["x-internal-key"][0] ne "<TU_INTERNAL_API_KEY>")` → **Block**
+   *(Nota: todas las rutas de datos `/api/laptops*` y de medios `/media/*` exigen `x-internal-key` también en el backend Python, y el frontend en Vercel hace proxy de las imágenes vía `/api/media/...`, por lo que ningún visitante ni bot llama directamente a `api.tecnoalbertlabranza.com`).*
 
 2. **Rate Limiting Rule:**
-   - En `api.tudominio.cl/*`: limitar por IP (ej. > 60 peticiones en 10 segundos → Block 1 hora).
+   - En `api.tecnoalbertlabranza.com/*`: limitar por IP (ej. > 60 peticiones en 10 segundos → Block 1 hora).
 
 3. **Cache Rule para `/media/*`:**
    - Si usas `/media/*` directo o vía proxy, configura Cache Level: *Cache Everything*, Edge TTL: *1 month*.
@@ -64,7 +64,7 @@ En el panel de Cloudflare para tu dominio, configura:
 ## 4. Desplegar el Frontend en Vercel
 1. Sube la carpeta `frontend/` (o conecta el repo fijando **Root Directory = `frontend`** en Vercel).
 2. En **Project Settings → Environment Variables**, agrega:
-   - `BACKEND_URL` = `https://api.tudominio.cl`
+   - `BACKEND_URL` = `https://api.tecnoalbertlabranza.com`
    - `BACKEND_API_KEY` = mismo valor que `INTERNAL_API_KEY`
    - `REVALIDATE_SECRET` = mismo valor que `REVALIDATE_SECRET`
    - `NEXT_PUBLIC_WHATSAPP_NUMBER` = tu número en formato `569XXXXXXXX`
