@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Privado — Tecno Albert Laptops</title>
+  <style>
+    :root {
+      --forest-dk: #2a3b47;
+      --forest: #4a6578;
+      --gold: #c9a96e;
+      --pearl: #faf9f7;
+      --smoke: #f5f3ef;
+      --mist: #e8e4dd;
+      --ink: #1e1e1e;
+      --ash: #787570;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--pearl); color: var(--ink); line-height: 1.5; }
+    header {
+      background: var(--forest-dk);
+      color: #fff;
+      padding: 1rem 1.25rem;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    header h1 { font-size: 1.2rem; }
+    header small { color: #e8cfa0; display: block; font-size: 0.78rem; }
+    main { max-width: 1120px; margin: 0 auto; padding: 1.25rem; display: grid; gap: 1.25rem; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; }
+    .kpi { background: #fff; border: 1px solid var(--mist); border-radius: 10px; padding: 0.9rem; }
+    .kpi strong { font-size: 1.5rem; color: var(--forest-dk); display: block; }
+    .kpi span { font-size: 0.8rem; color: var(--ash); }
+    .card { background: #fff; border: 1px solid var(--mist); border-radius: 12px; padding: 1rem; overflow-x: auto; }
+    .card h2 { font-size: 1.05rem; color: var(--forest-dk); margin-bottom: 0.85rem; }
+    .btn {
+      background: var(--forest-dk);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-gold { background: var(--gold); color: #141414; }
+    .btn-danger { background: #9c2b2b; color: #fff; }
+    .item-list { display: grid; gap: 0.85rem; }
+    .item-row {
+      border: 1px solid var(--mist);
+      border-radius: 10px;
+      padding: 0.85rem;
+      display: grid;
+      grid-template-columns: 84px 1fr auto;
+      gap: 0.85rem;
+      align-items: center;
+      background: var(--smoke);
+    }
+    .item-row img { width: 84px; height: 64px; object-fit: cover; border-radius: 6px; background: #fff; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    input, select {
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--mist);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 0.88rem;
+    }
+    .toast {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      background: #141414;
+      color: #fff;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    @media (max-width: 680px) {
+      .item-row { grid-template-columns: 1fr; }
+      .item-row img { width: 100%; height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Tecno Albert Laptops — Panel Privado</h1>
+      <small>Acceso exclusivo Tailscale / Localhost · Puerto 4001</small>
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button class="btn btn-gold" onclick="forceRevalidate()">Sincronizar Web Vercel</button>
+      <button class="btn" onclick="loadData()">Recargar</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="system-banner" style="padding:0.75rem 1rem;font-size:0.85rem;color:#4a6578;">
+      Verificando estado del servidor...
+    </section>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2>1. Subir Fotos para Análisis (Bandeja FotosEntradaLaptops)</h2>
+      <p style="font-size:0.86rem;color:#787570;margin-bottom:0.85rem;">
+        Sube las fotos de inspección desde tu celular o PC. Luego pídele a Antigravity que analice esa carpeta para extraer especificaciones y buscar las fotos stock exactas.
+      </p>
+      <form id="upload-form" style="display:grid;gap:0.65rem;margin-bottom:1rem;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+          <input type="text" id="up-label" placeholder="Ej: ThinkPad T14 Ultra 5" required style="flex:2;min-width:200px;" />
+          <input type="number" id="up-price" placeholder="Precio CLP (opcional)" style="flex:1;min-width:150px;" />
+        </div>
+        <input type="text" id="up-notes" placeholder="Notas extra opcionales (ej: teclado retroiluminado, cargador original)" />
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+          <input type="file" id="up-files" multiple accept="image/*" required style="flex:1;" />
+          <button type="submit" class="btn">Subir a Entrada</button>
+        </div>
+      </form>
+      <div class="item-list" id="entrada-list">Cargando...</div>
+    </section>
+
+    <section class="card">
+      <h2>2. Listas para Aprobar y Publicar (FotosSalidaLaptops)</h2>
+      <div class="item-list" id="staging-list">Cargando...</div>
+    </section>
+
+    <section class="card">
+      <h2>3. Inventario Publicado en la Web</h2>
+      <div class="item-list" id="laptops-list">Cargando...</div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(() => { el.style.display = "none"; }, 3200);
+    }
+
+    function formatClp(n) {
+      return new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 }).format(n);
+    }
+
+    async function loadData() {
+      const [res, sysRes] = await Promise.all([
+        fetch("/admin/api/laptops"),
+        fetch("/admin/api/system-status")
+      ]);
+      const data = await res.json();
+      const sys = await sysRes.json();
+      document.getElementById("system-banner").innerHTML = `
+        <strong>Estado del sistema:</strong>
+        Llave API: ${sys.internal_key_configured ? "Configurada" : "Falta configurar"} ·
+        Webhook Vercel: ${sys.vercel_revalidate_configured ? "Activo" : "Pendiente"} ·
+        Carpeta staging: ${sys.staging_dir_mounted ? "Montada" : "No detectada"} ·
+        Espacio media: <strong>${sys.media_mb} MB</strong>
+      `;
+      renderKpis(data.items || []);
+      renderEntrada(data.entrada || []);
+      renderItems(data.items || []);
+      renderStaging(data.staging || []);
+    }
+
+    function renderEntrada(folders) {
+      const box = document.getElementById("entrada-list");
+      if (!folders.length) {
+        box.innerHTML = "<p style='color:#787570;font-size:0.86rem;'>Sin carpetas pendientes en FotosEntradaLaptops.</p>";
+        return;
+      }
+      box.innerHTML = folders.map(f => `
+        <div class="item-row" style="grid-template-columns: 1fr auto;">
+          <div>
+            <strong>${f.folder_name}</strong>
+            <div style="font-size:0.82rem;color:#787570;">${f.photo_count} foto(s) · ${f.has_datos ? "Con datos.txt" : "Solo fotos"}</div>
+          </div>
+          <span style="font-size:0.78rem;color:#4a6578;font-weight:600;">Lista para análisis Antigravity</span>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("upload-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const filesInput = document.getElementById("up-files");
+      if (!filesInput.files.length) return;
+      const fd = new FormData();
+      fd.append("folder_label", document.getElementById("up-label").value);
+      fd.append("price_clp", document.getElementById("up-price").value);
+      fd.append("notes", document.getElementById("up-notes").value);
+      for (const file of filesInput.files) {
+        fd.append("files", file);
+      }
+      const res = await fetch("/admin/api/upload-entrada", { method: "POST", body: fd });
+      const data = await res.json();
+      if (res.ok) {
+        showToast(`Subidas ${data.saved_count} foto(s) a ${data.folder_name}`);
+        e.target.reset();
+        loadData();
+      } else {
+        showToast(data.detail || "Error al subir fotos.");
+      }
+    });
+
+    function renderKpis(items) {
+      const disp = items.filter(i => i.status === "disponible").length;
+      const resv = items.filter(i => i.status === "reservada").length;
+      const vend = items.filter(i => i.status === "vendida").length;
+      document.getElementById("kpis").innerHTML = `
+        <div class="kpi"><strong>${items.length}</strong><span>Total equipos</span></div>
+        <div class="kpi"><strong>${disp}</strong><span>Disponibles</span></div>
+        <div class="kpi"><strong>${resv}</strong><span>Reservadas</span></div>
+        <div class="kpi"><strong>${vend}</strong><span>Vendidas</span></div>
+      `;
+    }
+
+    function renderItems(items) {
+      const box = document.getElementById("laptops-list");
+      if (!items.length) {
+        box.innerHTML = "<p>No hay laptops publicadas aún.</p>";
+        return;
+      }
+      box.innerHTML = items.map(item => {
+        const thumb = (item.image_urls && item.image_urls[0]) ? `<img src="${item.image_urls[0]}" alt="${item.title}" />` : `<div style="width:84px;height:64px;background:#e8e4dd;border-radius:6px;"></div>`;
+        return `
+          <div class="item-row">
+            ${thumb}
+            <div>
+              <div style="font-size:0.78rem;color:#787570;">${item.sku} · /laptops/${item.slug}</div>
+              <strong>${item.title}</strong>
+              <div style="font-size:0.84rem;color:#4a6578;">${item.cpu} · ${item.ram} · ${item.storage} · ${formatClp(item.price_clp)}</div>
+            </div>
+            <div class="controls">
+              <select id="st-${item.id}">
+                <option value="disponible" ${item.status === "disponible" ? "selected" : ""}>Disponible</option>
+                <option value="reservada" ${item.status === "reservada" ? "selected" : ""}>Reservada</option>
+                <option value="vendida" ${item.status === "vendida" ? "selected" : ""}>Vendida</option>
+              </select>
+              <input type="number" id="pr-${item.id}" value="${item.price_clp}" style="width:120px;" />
+              <label style="font-size:0.82rem;display:flex;align-items:center;gap:4px;">
+                <input type="checkbox" id="ft-${item.id}" ${item.featured ? "checked" : ""} /> Dest.
+              </label>
+              <button class="btn" onclick="saveItem(${item.id})">Guardar</button>
+              <button class="btn btn-danger" onclick="removeItem(${item.id}, '${item.sku}')">Borrar</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderStaging(folders) {
+      const box = document.getElementById("staging-list");
+      if (!folders.length) {
+        box.innerHTML = "<p>Sin carpetas en FotosSalidaLaptops todavía.</p>";
+        return;
+      }
+      box.innerHTML = folders.map(f => `
+        <div class="item-row" style="grid-template-columns: 1fr auto;">
+          <div>
+            <strong>${f.title || f.folder_name}</strong>
+            <div style="font-size:0.82rem;color:#787570;">Carpeta: ${f.folder_name} · Estado flujo: <strong>${f.estado_flujo || "sin ficha.json"}</strong></div>
+          </div>
+          <div class="controls">
+            ${f.has_ficha ? `<button class="btn btn-gold" onclick="publishFolder('${f.folder_name}')">Aprobar y Publicar</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function saveItem(id) {
+      const payload = {
+        status: document.getElementById(`st-${id}`).value,
+        price_clp: Number(document.getElementById(`pr-${id}`).value),
+        featured: document.getElementById(`ft-${id}`).checked
+      };
+      const res = await fetch(`/admin/api/laptops/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        showToast("Equipo actualizado y Vercel notificado.");
+        loadData();
+      } else {
+        showToast("Error al guardar cambios.");
+      }
+    }
+
+    async function removeItem(id, sku) {
+      if (!confirm(`¿Eliminar ${sku} del catálogo?`)) return;
+      const res = await fetch(`/admin/api/laptops/${id}`, { method: "DELETE" });
+      if (res.ok) {
+        showToast("Equipo eliminado.");
+        loadData();
+      }
+    }
+
+    async function publishFolder(folderName) {
+      if (!confirm(`¿Confirmas que revisaste las fotos y apruebas publicar ${folderName}?`)) return;
+      const res = await fetch("/admin/api/publish-folder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ folder_name: folderName, force_approved: true })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        showToast("Publicado correctamente.");
+        loadData();
+      } else {
+        showToast(data.detail || "Error al publicar.");
+      }
+    }
+
+    async function forceRevalidate() {
+      const res = await fetch("/admin/api/revalidate", { method: "POST" });
+      const data = await res.json();
+      showToast(data.vercel_revalidate?.triggered ? "Web en Vercel actualizada." : (data.vercel_revalidate?.reason || "Sin respuesta"));
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

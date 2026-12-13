@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+.env.local
+frontend/.env.local
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Next.js / Remotion
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+reels/node_modules/
+reels/.remotion/
+reels/out/
+reels/public/voiceover.mp3
+reels/public/laptop/
+
+# Runtime database & published media (kept on server disk, not git)
+data/
+*.db
+*.db-shm
+*.db-wal
+logo_test.png

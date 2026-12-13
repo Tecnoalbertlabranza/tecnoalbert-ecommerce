@@ -1,0 +1,458 @@
+{
+  "voice": "es-CL-LorenzoNeural",
+  "durationSec": 27.456,
+  "chunks": [
+    {
+      "startMs": 96,
+      "endMs": 905,
+      "words": [
+        {
+          "text": "Buscas",
+          "startMs": 96,
+          "endMs": 431
+        },
+        {
+          "text": "una",
+          "startMs": 455,
+          "endMs": 593
+        },
+        {
+          "text": "laptop",
+          "startMs": 605,
+          "endMs": 905
+        }
+      ]
+    },
+    {
+      "startMs": 941,
+      "endMs": 2029,
+      "words": [
+        {
+          "text": "literalmente",
+          "startMs": 941,
+          "endMs": 1542
+        },
+        {
+          "text": "como",
+          "startMs": 1589,
+          "endMs": 1762
+        },
+        {
+          "text": "nueva",
+          "startMs": 1786,
+          "endMs": 2029
+        }
+      ]
+    },
+    {
+      "startMs": 2040,
+      "endMs": 2804,
+      "words": [
+        {
+          "text": "sin",
+          "startMs": 2040,
+          "endMs": 2225
+        },
+        {
+          "text": "pagar",
+          "startMs": 2249,
+          "endMs": 2492
+        },
+        {
+          "text": "precio",
+          "startMs": 2561,
+          "endMs": 2804
+        }
+      ]
+    },
+    {
+      "startMs": 2827,
+      "endMs": 4362,
+      "words": [
+        {
+          "text": "de",
+          "startMs": 2827,
+          "endMs": 2907
+        },
+        {
+          "text": "tienda",
+          "startMs": 2966,
+          "endMs": 3266
+        },
+        {
+          "text": "Mira",
+          "startMs": 4085,
+          "endMs": 4362
+        }
+      ]
+    },
+    {
+      "startMs": 4375,
+      "endMs": 5242,
+      "words": [
+        {
+          "text": "esta",
+          "startMs": 4375,
+          "endMs": 4618
+        },
+        {
+          "text": "ASUS",
+          "startMs": 4629,
+          "endMs": 4825
+        },
+        {
+          "text": "Vivobook",
+          "startMs": 4861,
+          "endMs": 5242
+        }
+      ]
+    },
+    {
+      "startMs": 5277,
+      "endMs": 6932,
+      "words": [
+        {
+          "text": "Go",
+          "startMs": 5277,
+          "endMs": 5369
+        },
+        {
+          "text": "14",
+          "startMs": 5416,
+          "endMs": 5821
+        },
+        {
+          "text": "Viene",
+          "startMs": 6678,
+          "endMs": 6932
+        }
+      ]
+    },
+    {
+      "startMs": 6979,
+      "endMs": 7464,
+      "words": [
+        {
+          "text": "con",
+          "startMs": 6979,
+          "endMs": 7094
+        },
+        {
+          "text": "su",
+          "startMs": 7106,
+          "endMs": 7198
+        },
+        {
+          "text": "caja",
+          "startMs": 7256,
+          "endMs": 7464
+        }
+      ]
+    },
+    {
+      "startMs": 7476,
+      "endMs": 8598,
+      "words": [
+        {
+          "text": "original",
+          "startMs": 7476,
+          "endMs": 7950
+        },
+        {
+          "text": "fundas",
+          "startMs": 8159,
+          "endMs": 8506
+        },
+        {
+          "text": "y",
+          "startMs": 8518,
+          "endMs": 8598
+        }
+      ]
+    },
+    {
+      "startMs": 8599,
+      "endMs": 10729,
+      "words": [
+        {
+          "text": "cargador",
+          "startMs": 8599,
+          "endMs": 8969
+        },
+        {
+          "text": "original",
+          "startMs": 8969,
+          "endMs": 9431
+        },
+        {
+          "text": "Procesador",
+          "startMs": 10243,
+          "endMs": 10729
+        }
+      ]
+    },
+    {
+      "startMs": 10740,
+      "endMs": 11585,
+      "words": [
+        {
+          "text": "Intel",
+          "startMs": 10740,
+          "endMs": 11006
+        },
+        {
+          "text": "Core",
+          "startMs": 11076,
+          "endMs": 11272
+        },
+        {
+          "text": "i3",
+          "startMs": 11296,
+          "endMs": 11585
+        }
+      ]
+    },
+    {
+      "startMs": 11585,
+      "endMs": 12765,
+      "words": [
+        {
+          "text": "N305",
+          "startMs": 11585,
+          "endMs": 12441
+        },
+        {
+          "text": "de",
+          "startMs": 12465,
+          "endMs": 12546
+        },
+        {
+          "text": "ocho",
+          "startMs": 12569,
+          "endMs": 12765
+        }
+      ]
+    },
+    {
+      "startMs": 12789,
+      "endMs": 13888,
+      "words": [
+        {
+          "text": "núcleos",
+          "startMs": 12789,
+          "endMs": 13194
+        },
+        {
+          "text": "ocho",
+          "startMs": 13402,
+          "endMs": 13587
+        },
+        {
+          "text": "gigas",
+          "startMs": 13622,
+          "endMs": 13888
+        }
+      ]
+    },
+    {
+      "startMs": 13935,
+      "endMs": 15925,
+      "words": [
+        {
+          "text": "de",
+          "startMs": 13935,
+          "endMs": 14015
+        },
+        {
+          "text": "RAM",
+          "startMs": 14050,
+          "endMs": 14269
+        },
+        {
+          "text": "256 gigas",
+          "startMs": 14490,
+          "endMs": 15925
+        }
+      ]
+    },
+    {
+      "startMs": 15925,
+      "endMs": 16990,
+      "words": [
+        {
+          "text": "SSD",
+          "startMs": 15925,
+          "endMs": 16469
+        },
+        {
+          "text": "y",
+          "startMs": 16504,
+          "endMs": 16584
+        },
+        {
+          "text": "NumberPad",
+          "startMs": 16562,
+          "endMs": 16990
+        }
+      ]
+    },
+    {
+      "startMs": 17013,
+      "endMs": 19119,
+      "words": [
+        {
+          "text": "integrado",
+          "startMs": 17013,
+          "endMs": 17522
+        },
+        {
+          "text": "Certificada",
+          "startMs": 18356,
+          "endMs": 18969
+        },
+        {
+          "text": "por",
+          "startMs": 19027,
+          "endMs": 19119
+        }
+      ]
+    },
+    {
+      "startMs": 19212,
+      "endMs": 20126,
+      "words": [
+        {
+          "text": "Tecno",
+          "startMs": 19212,
+          "endMs": 19420
+        },
+        {
+          "text": "Albert",
+          "startMs": 19421,
+          "endMs": 19698
+        },
+        {
+          "text": "Labranza",
+          "startMs": 19733,
+          "endMs": 20126
+        }
+      ]
+    },
+    {
+      "startMs": 20196,
+      "endMs": 21029,
+      "words": [
+        {
+          "text": "por",
+          "startMs": 20196,
+          "endMs": 20288
+        },
+        {
+          "text": "solo",
+          "startMs": 20312,
+          "endMs": 20555
+        },
+        {
+          "text": "doscientos",
+          "startMs": 20578,
+          "endMs": 21029
+        }
+      ]
+    },
+    {
+      "startMs": 21064,
+      "endMs": 21908,
+      "words": [
+        {
+          "text": "veinte",
+          "startMs": 21064,
+          "endMs": 21295
+        },
+        {
+          "text": "mil",
+          "startMs": 21331,
+          "endMs": 21481
+        },
+        {
+          "text": "pesos",
+          "startMs": 21550,
+          "endMs": 21908
+        }
+      ]
+    },
+    {
+      "startMs": 22766,
+      "endMs": 23448,
+      "words": [
+        {
+          "text": "Envíos",
+          "startMs": 22766,
+          "endMs": 23171
+        },
+        {
+          "text": "a",
+          "startMs": 23171,
+          "endMs": 23251
+        },
+        {
+          "text": "todo",
+          "startMs": 23298,
+          "endMs": 23448
+        }
+      ]
+    },
+    {
+      "startMs": 23506,
+      "endMs": 24467,
+      "words": [
+        {
+          "text": "Chile",
+          "startMs": 23506,
+          "endMs": 23714
+        },
+        {
+          "text": "por",
+          "startMs": 23784,
+          "endMs": 23876
+        },
+        {
+          "text": "Bluexpress",
+          "startMs": 23923,
+          "endMs": 24467
+        }
+      ]
+    },
+    {
+      "startMs": 25324,
+      "endMs": 26272,
+      "words": [
+        {
+          "text": "Escríbenos",
+          "startMs": 25324,
+          "endMs": 25879
+        },
+        {
+          "text": "ahora",
+          "startMs": 25879,
+          "endMs": 26110
+        },
+        {
+          "text": "por",
+          "startMs": 26180,
+          "endMs": 26272
+        }
+      ]
+    },
+    {
+      "startMs": 26307,
+      "endMs": 26607,
+      "words": [
+        {
+          "text": "WhatsApp",
+          "startMs": 26307,
+          "endMs": 26607
+        }
+      ]
+    }
+  ]
+}

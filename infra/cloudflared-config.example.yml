@@ -1,0 +1,15 @@
+# Ejemplo de configuración para ~/.cloudflared/config.yml en Linux Mint
+# Reemplaza <TUNNEL-UUID> y api.tudominio.cl por los datos reales de tu túnel.
+
+tunnel: <TUNNEL-UUID>
+credentials-file: /home/bastian/.cloudflared/<TUNNEL-UUID>.json
+
+ingress:
+  # Únicamente expone el listener público SOLO LECTURA (puerto 4000)
+  - hostname: api.tudominio.cl
+    service: http://127.0.0.1:4000
+    originRequest:
+      noTLSVerify: false
+
+  # Todo lo demás queda bloqueado (el puerto 4001 de Admin NUNCA se agrega aquí)
+  - service: http_status:404
