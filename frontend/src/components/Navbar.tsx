@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { TECNOALBERT_URL, WHATSAPP_NUMBER } from "@/lib/api";
+import { BRAND } from "@/lib/brand";
 
 export function Navbar() {
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    "Hola Tecno Albert Labranza, quiero consultar por una laptop del catálogo."
+    `Hola ${BRAND.name} (${BRAND.parentName}), quiero consultar por una laptop del catálogo.`
   )}`;
 
   return (
@@ -13,12 +14,12 @@ export function Navbar() {
         <Link href="/" className="brand">
           <img
             src="/images/logo_empresa.png"
-            alt="Logo Tecno Albert Labranza"
+            alt={`Logo ${BRAND.parentName}`}
             className="brand-logo"
           />
           <div className="brand-text">
-            <div className="brand-title">Tecno Albert Laptops</div>
-            <div className="brand-sub">Equipos Certificados · Labranza</div>
+            <div className="brand-title">{BRAND.name}</div>
+            <div className="brand-sub">{BRAND.tagline}</div>
           </div>
         </Link>
 

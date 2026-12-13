@@ -23,7 +23,7 @@ export async function generateMetadata({
   }
 
   const price = formatClp(item.price_clp);
-  const title = `${item.title} — ${price} | Tecno Albert Laptops`;
+  const title = `${item.title} — ${price} | LlaimaCore`;
   const description = `${item.condition_grade}. ${item.cpu}, ${item.ram}, ${item.storage}. Cargador original y garantía Tecno Albert Labranza.`;
   const ogImage = item.image_urls?.[0] || "/images/logo_empresa.png";
 

@@ -106,7 +106,7 @@ export function formatClp(value: number): string {
 export function buildWhatsappUrl(laptop: Laptop): string {
   const priceText = formatClp(laptop.price_clp);
   const message =
-    `Hola Tecno Albert Labranza, me interesa la laptop ${laptop.title} ` +
+    `Hola LlaimaCore (Tecno Albert Labranza), me interesa la laptop ${laptop.title} ` +
     `(Código ${laptop.sku}) publicada a ${priceText} en su catálogo. ¿Sigue disponible?`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }

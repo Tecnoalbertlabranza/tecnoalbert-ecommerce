@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
+import { BRAND } from "@/lib/brand";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -20,9 +21,8 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://tecnoalbertlabranz
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Tecno Albert Laptops | Equipos Importados Seminuevos Grado A+",
-  description:
-    "Catálogo oficial de laptops importadas seminuevas certificadas por Tecno Albert Labranza. 100% piezas originales, cargador original, mantención preventiva y garantía.",
+  title: BRAND.siteTitle,
+  description: BRAND.siteDescription,
   icons: {
     icon: "/images/logo_empresa.png",
     apple: "/images/logo_empresa.png",
@@ -30,9 +30,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "es_CL",
-    title: "Tecno Albert Laptops | Equipos Seminuevos Grado A+",
-    description:
-      "Laptops importadas en estado como nuevas, 100% originales, con cargador original y garantía de Tecno Albert Labranza. Envíos por Bluexpress a todo Chile.",
+    title: BRAND.siteTitle,
+    description: BRAND.siteDescription,
     images: ["/images/logo_empresa.png"],
   },
 };

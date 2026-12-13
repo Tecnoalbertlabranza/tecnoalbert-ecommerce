@@ -1,5 +1,6 @@
 import { CheckCircle2, ShieldCheck } from "lucide-react";
 import { TECNOALBERT_URL } from "@/lib/api";
+import { BRAND } from "@/lib/brand";
 
 export function Hero() {
   return (
@@ -8,15 +9,16 @@ export function Hero() {
         <div>
           <div className="hero-eyebrow">
             <ShieldCheck size={15} />
-            <span>Respaldo Técnico · Tecno Albert Labranza</span>
+            <span>{BRAND.name} · Respaldo {BRAND.parentName}</span>
           </div>
           <h1 className="hero-title">
             Laptops Importadas Seminuevas en Estado de Tienda
           </h1>
           <p className="hero-desc">
-            Equipos corporativos seleccionados, 100% originales sin piezas cambiadas, con
-            cargador original y mantención preventiva profesional. Precios fijos,
-            transparentes y con garantía real de taller.
+            Desde La Araucanía para todo Chile: equipos corporativos seleccionados en{" "}
+            <strong>{BRAND.name}</strong>, 100% originales sin piezas cambiadas, con cargador
+            original y mantención preventiva de <strong>{BRAND.parentName}</strong>. Precios
+            fijos, transparentes y con garantía real de taller.
           </p>
           <div className="hero-cta-row">
             <a href="#catalogo" className="btn-gold">
@@ -34,7 +36,7 @@ export function Hero() {
           </div>
         </div>
 
-        <aside className="hero-seal-card" aria-label="Estándar de calidad Tecno Albert">
+        <aside className="hero-seal-card" aria-label="Estándar de calidad LlaimaCore">
           <h2 className="hero-seal-title">Sello Grado A+ Certificado</h2>
           <ul className="hero-seal-list">
             <li>
@@ -51,7 +53,7 @@ export function Hero() {
             </li>
             <li>
               <CheckCircle2 size={18} color="#e8cfa0" style={{ flexShrink: 0, marginTop: 2 }} />
-              <span>Cargador original + garantía directa Tecno Albert Labranza</span>
+              <span>Cargador original + garantía directa {BRAND.parentName}</span>
             </li>
           </ul>
         </aside>

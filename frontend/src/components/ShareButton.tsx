@@ -17,7 +17,7 @@ export function ShareButton({ title, priceText }: ShareButtonProps) {
       try {
         await navigator.share({
           title,
-          text: `${title} — ${priceText} en Tecno Albert Laptops`,
+          text: `${title} — ${priceText} en LlaimaCore (Tecno Albert Labranza)`,
           url,
         });
         return;
